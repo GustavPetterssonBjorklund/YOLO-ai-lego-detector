@@ -2,3 +2,7 @@ ultralytics
 cvat-cli
 fastapi
 uvicorn
+
+# TensorRT is an export-time dependency managed by Ultralytics on Linux so it
+# can match the installed CUDA runtime. On Jetson, use the TensorRT package
+# provided by JetPack; on Windows, install a compatible TensorRT package first.

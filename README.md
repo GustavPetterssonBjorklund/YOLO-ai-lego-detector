@@ -42,8 +42,14 @@ degraded health state and retries it every two seconds.
 
 Run `./run-lego-yolo-pipeline.sh` to optionally export the configured CVAT
 project, prepare a class-preserving train/validation split, train YOLO, and
-write predictions below `artifacts/`. Configuration values at the top of the
-script can be overridden with environment variables.
+write predictions below `artifacts/`. The pipeline also exports the trained
+model as a TensorRT `best.engine` beside `best.pt` and copies it to
+`artifacts/weights/best.engine` for easier transfer. TensorRT engine export
+requires a supported NVIDIA GPU and CUDA environment. Ultralytics installs a
+matching TensorRT Python package automatically on Linux; Jetson uses the
+TensorRT package provided by JetPack, and Windows requires TensorRT to be
+installed separately. Configuration values at the top of the script can be
+overridden with environment variables.
 
 ## Missed-detection comparisons
 

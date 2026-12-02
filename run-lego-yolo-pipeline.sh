@@ -121,6 +121,18 @@ if [[ ! -f "$best_model" ]]; then
     exit 1
 fi
 
+printf 'Exporting TensorRT engine...\n'
+"$YOLO_VENV/bin/yolo" export model="$best_model" format=engine
+
+best_engine="$RUNS_ROOT/$run_name/weights/best.engine"
+if [[ ! -f "$best_engine" ]]; then
+    printf 'Error: engine export finished without producing %s\n' "$best_engine" >&2
+    exit 1
+fi
+
+portable_engine="$WEIGHTS_ROOT/best.engine"
+cp "$best_engine" "$portable_engine"
+
 printf 'Generating validation predictions...\n'
 "$YOLO_VENV/bin/yolo" detect predict \
     model="$best_model" \
@@ -133,4 +145,5 @@ printf 'Generating validation predictions...\n'
 printf '\nPipeline complete.\n'
 printf 'Dataset:     %s\n' "$dataset_dir"
 printf 'Best model:  %s\n' "$best_model"
+printf 'Best engine: %s\n' "$portable_engine"
 printf 'Predictions: %s/%s\n' "$PREDICTIONS_ROOT" "$run_name"
